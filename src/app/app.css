@@ -1,0 +1,79 @@
+﻿:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.app-fondo {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, #0a2a5e 0%, #020b1a 45%, #000000 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app-fondo::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(0, 112, 255, 0.25) 0%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.app-fondo::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(0, 55, 145, 0.4) 0%, transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.simbolos-fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.simbolo {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.06);
+  font-weight: 300;
+  user-select: none;
+}
+
+.s1 { top: 8%; left: 6%; font-size: 64px; color: rgba(64, 224, 160, 0.12); }
+.s2 { top: 18%; right: 10%; font-size: 72px; color: rgba(255, 120, 140, 0.12); }
+.s3 { bottom: 20%; left: 10%; font-size: 56px; color: rgba(120, 160, 255, 0.14); }
+.s4 { bottom: 12%; right: 8%; font-size: 60px; color: rgba(255, 180, 200, 0.12); }
+.s5 { top: 55%; left: 3%; font-size: 40px; color: rgba(64, 224, 160, 0.1); }
+.s6 { top: 40%; right: 4%; font-size: 44px; color: rgba(255, 120, 140, 0.1); }
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .app-fondo {
+    padding: 16px;
+  }
+  .simbolo {
+    opacity: 0.6;
+  }
+}

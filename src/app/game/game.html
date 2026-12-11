@@ -1,0 +1,82 @@
+﻿<section class="tarjeta-juego">
+  <header class="encabezado-juego">
+    <div>
+      <p class="etiqueta">PLAYSTATION ARENA</p>
+      <h1 class="titulo">¿Podrás con esto?</h1>
+      <p class="subtitulo">Pulsa el símbolo lo más rápido que puedas</p>
+    </div>
+    <button class="boton-secundario" (click)="salir()">Cerrar sesión</button>
+  </header>
+
+  <div class="panel-info">
+    <div class="caja-info">
+      <span class="etiqueta-info">Puntaje</span>
+      <span class="valor-info">{{ puntaje() }}</span>
+    </div>
+    <div class="caja-info">
+      <span class="etiqueta-info">Tiempo</span>
+      <span class="valor-info" [class.tiempo-bajo]="tiempoRestante() <= 5 && juegoActivo()">
+        {{ tiempoRestante() }}s
+      </span>
+    </div>
+    <div class="caja-info">
+      <span class="etiqueta-info">Récord</span>
+      <span class="valor-info record">{{ record() }}</span>
+    </div>
+  </div>
+
+  <div class="barra-tiempo-contenedor" aria-label="Tiempo restante">
+    <div class="barra-tiempo" [style.width.%]="porcentajeTiempo()"></div>
+  </div>
+
+  <div class="area-juego" #areaJuego>
+    @if (!juegoActivo() && !juegoTerminado()) {
+      <div class="mensaje-inicio">
+        <div class="simbolos-decorativos">
+          <span class="d-triangulo">&#9651;</span>
+          <span class="d-circulo">&#9675;</span>
+          <span class="d-cruz">&#10005;</span>
+          <span class="d-cuadrado">&#9633;</span>
+        </div>
+        <h2>¿Listo para jugar?</h2>
+        <p>Tienes 30 segundos para lograr la mayor cantidad de puntos.</p>
+        <button class="boton-principal" (click)="iniciarPartida()">Iniciar partida</button>
+      </div>
+    }
+
+    @if (juegoActivo()) {
+      <button
+        class="objetivo"
+        (click)="golpearObjetivo()"
+        [style.left.px]="posicionX()"
+        [style.top.px]="posicionY()"
+        aria-label="Objetivo"
+      >
+        <span class="objetivo-simbolo">{{ simboloActual() }}</span>
+      </button>
+    }
+
+    @if (juegoTerminado()) {
+      <div class="mensaje-final">
+        <p class="etiqueta-final">TIEMPO AGOTADO</p>
+        <h2>¡Buen intento!</h2>
+        <div class="resultado">
+          <span class="resultado-numero">{{ puntaje() }}</span>
+          <span class="resultado-texto">puntos</span>
+        </div>
+        @if (puntaje() >= record() && puntaje() > 0) {
+          <p class="nuevo-record">¡Nuevo récord de la sesión!</p>
+        } @else {
+          <p class="record-actual">Récord actual: {{ record() }}</p>
+        }
+        <button class="boton-principal" (click)="iniciarPartida()">Volver a jugar</button>
+      </div>
+    }
+  </div>
+
+  <p class="nota-pie">
+    <span class="nota-simbolo">&#9651;</span>
+    Cada acierto suma 1 punto
+    <span class="nota-simbolo">&#9675;</span>
+  </p>
+</section>

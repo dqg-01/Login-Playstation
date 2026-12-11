@@ -1,59 +1,44 @@
-# Login
+# PlayStation - Reaction Challenge
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
+Aplicación web desarrollada con Angular, que combina un sistema de inicio de sesión con un minijuego de velocidad y reacción, utilizando una interfaz inspirada en la estética de PlayStation.
 
-## Development server
+## Características
 
-To start a local development server, run:
+- Inicio de sesión con validación de credenciales.
+- Mensajes de error para credenciales incorrectas.
+- Minijuego de velocidad y reacción.
+- Sistema de puntuación.
+- Temporizador de 30 segundos.
+- Récord de la sesión.
+- Posibilidad de reiniciar la partida.
+- Cierre de sesión.
+- Diseño responsive.
+- Interfaz con glassmorfismo y estética gamer.
+- Gestión de estados mediante Angular Signals.
 
-```bash
-ng serve
-```
+## Tecnologías utilizadas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 21
+- TypeScript
+- HTML5
+- CSS3
+- Angular Signals
+- Node.js
+- npm
 
-## Code scaffolding
+## Credenciales de acceso
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Campo | Valor |
+|---|---|
+| Usuario | Youtubeman |
+| Contraseña | playing1234 |
 
-```bash
-ng generate component component-name
-```
+Las credenciales están definidas directamente en el código con fines exclusivamente académicos. La aplicación no utiliza un sistema de autenticación real ni una base de datos.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## ¿Cómo jugar?
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Inicia sesión con las credenciales proporcionadas.
+2. Presiona el botón para iniciar la partida.
+3. Pulsa el objetivo cada vez que aparezca.
+4. Consigue la mayor cantidad de puntos posible en 30 segundos.
+5. Intenta superar tu récord en la siguiente partida.

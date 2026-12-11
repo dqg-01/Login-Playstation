@@ -1,0 +1,72 @@
+﻿<section class="tarjeta-login">
+  <div class="encabezado">
+    <div class="logo-ps" aria-hidden="true">
+      <span class="logo-cruz">&#10005;</span>
+      <span class="logo-circulo">&#9675;</span>
+      <span class="logo-triangulo">&#9651;</span>
+      <span class="logo-cuadrado">&#9633;</span>
+    </div>
+    <p class="etiqueta">...PLAYSTATION...</p>
+    <h1 class="titulo">Bienvenido</h1>
+    <p class="subtitulo">Inicia sesión para continuar</p>
+  </div>
+
+  <form class="formulario" (submit)="$event.preventDefault(); iniciarSesion()">
+    <label class="campo">
+      <span class="etiqueta-campo">Usuario</span>
+      <input
+        class="entrada"
+        type="text"
+        placeholder="Ingresa tu usuario"
+        [value]="usuario()"
+        (input)="actualizarUsuario($any($event.target).value)"
+        autocomplete="username"
+      />
+    </label>
+
+    <label class="campo">
+      <span class="etiqueta-campo">Contraseña</span>
+      <div class="contenedor-contrasena">
+        <input
+          class="entrada entrada-contrasena"
+          [type]="mostrarContrasena() ? 'text' : 'password'"
+          placeholder="Ingresa tu contraseña"
+          [value]="contrasena()"
+          (input)="actualizarContrasena($any($event.target).value)"
+          autocomplete="current-password"
+        />
+        <button
+          type="button"
+          class="boton-mostrar"
+          (click)="alternarContrasena()"
+          [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        >
+          @if (mostrarContrasena()) {
+            Ocultar
+          } @else {
+            Mostrar
+          }
+        </button>
+      </div>
+    </label>
+
+    @if (mensajeError()) {
+      <p class="mensaje-error" role="alert">
+        <span class="icono-error">&#9888;</span>
+        {{ mensajeError() }}
+      </p>
+    }
+
+    <button type="submit" class="boton-principal">
+      <span>Iniciar sesión</span>
+      <span class="boton-icono">&#9655;</span>
+    </button>
+  </form>
+
+  <div class="pie-tarjeta">
+    <span class="simbolo-pie triangulo">&#9651;</span>
+    <span class="simbolo-pie circulo">&#9675;</span>
+    <span class="simbolo-pie cruz">&#10005;</span>
+    <span class="simbolo-pie cuadrado">&#9633;</span>
+  </div>
+</section>
